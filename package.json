@@ -1,0 +1,16 @@
+{
+  "name": "com.powerbaas.boilercontroller",
+  "version": "1.0.0",
+  "description": "Powerbaas Boiler Controller – Homey App",
+  "main": "app.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "homey": "^3.7.0",
+    "eslint": "^9.0.0"
+  }
+}

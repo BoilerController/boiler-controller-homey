@@ -1,0 +1,192 @@
+{
+  "id": "com.powerbaas.boilercontroller",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.1",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": {
+    "en": "Boiler Controller",
+    "nl": "Boiler Controller"
+  },
+  "description": {
+    "en": "Integrate the Powerbaas Boiler Controller with Homey",
+    "nl": "Integreer de Powerbaas Boiler Controller met Homey"
+  },
+  "tags": {
+    "en": ["boiler", "heating", "solar", "energy"],
+    "nl": ["boiler", "verwarming", "zonne-energie", "energie"]
+  },
+  "category": ["energy"],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Powerbaas"
+  },
+  "bugs": {
+    "url": "https://github.com/BoilerController/boiler-controller-homey/issues"
+  },
+  "source": "https://github.com/BoilerController/boiler-controller-homey",
+  "homepage": "https://github.com/BoilerController/boiler-controller-homey",
+  "capabilities": {
+    "heating_percentage": {
+      "type": "number",
+      "title": {
+        "en": "Heating Percentage",
+        "nl": "Verwarmingspercentage"
+      },
+      "uiComponent": "slider",
+      "getable": true,
+      "setable": true,
+      "units": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "icon": "/assets/heating_percentage.svg"
+    },
+    "control_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Control Mode",
+        "nl": "Besturingsmodus"
+      },
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "values": [
+        { "id": "off",    "title": { "en": "Off",    "nl": "Uit" } },
+        { "id": "on",     "title": { "en": "On",     "nl": "Aan" } },
+        { "id": "manual", "title": { "en": "Manual", "nl": "Handmatig" } }
+      ]
+    }
+  },
+  "drivers": [
+    {
+      "id": "boiler_controller",
+      "name": {
+        "en": "Boiler Controller",
+        "nl": "Boiler Controller"
+      },
+      "class": "other",
+      "capabilities": [
+        "measure_power",
+        "measure_temperature",
+        "meter_power",
+        "heating_percentage",
+        "control_mode",
+        "button.reboot",
+        "button.calibrate",
+        "button.calibrate_stop"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": { "en": "Power", "nl": "Vermogen" }
+        },
+        "heating_percentage": {
+          "title": { "en": "Heating", "nl": "Verwarming" }
+        },
+        "button.reboot": {
+          "maintenanceAction": true,
+          "title": { "en": "Reboot device", "nl": "Apparaat herstarten" },
+          "desc":  { "en": "Trigger a soft reboot of the Boiler Controller.", "nl": "Start een zachte herstart van de Boiler Controller." }
+        },
+        "button.calibrate": {
+          "maintenanceAction": true,
+          "title": { "en": "Start calibration", "nl": "Kalibratie starten" },
+          "desc":  { "en": "Start an automated power-calibration run.", "nl": "Start een automatische vermogenskalibratie." }
+        },
+        "button.calibrate_stop": {
+          "maintenanceAction": true,
+          "title": { "en": "Stop calibration", "nl": "Kalibratie stoppen" },
+          "desc":  { "en": "Abort the running calibration.", "nl": "Breek de lopende kalibratie af." }
+        }
+      },
+      "platforms": ["local"],
+      "connectivity": ["lan"],
+      "images": {
+        "small":  "/drivers/boiler_controller/assets/images/small.png",
+        "large":  "/drivers/boiler_controller/assets/images/large.png",
+        "xlarge": "/drivers/boiler_controller/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start",
+          "navigation": { "next": "list_devices" }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": { "next": "add_devices" }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "address",
+          "type": "text",
+          "label": {
+            "en": "IP Address or Hostname",
+            "nl": "IP-adres of hostnaam"
+          },
+          "hint": {
+            "en": "The local IP address or hostname of the Boiler Controller (e.g. 192.168.1.100 or pb-bc-1234.local).",
+            "nl": "Het lokale IP-adres of de hostnaam van de Boiler Controller."
+          },
+          "value": ""
+        },
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Poll interval (seconds)",
+            "nl": "Pollinginterval (seconden)"
+          },
+          "hint": {
+            "en": "How often to fetch the device status.",
+            "nl": "Hoe vaak de apparaatstatus wordt opgehaald."
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "units": "s"
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "actions": [
+      {
+        "id": "set_heating_watts",
+        "title": {
+          "en": "Set heating power",
+          "nl": "Stel verwarmingsvermogen in"
+        },
+        "hint": {
+          "en": "Set the boiler heating power in watts. The device converts watts to percentage using the calibration curve.",
+          "nl": "Stel het verwarmingsvermogen in watt in."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=boiler_controller"
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": { "en": "Watts", "nl": "Watt" },
+            "min": 0,
+            "max": 3500,
+            "step": 10
+          }
+        ]
+      }
+    ]
+  }
+}

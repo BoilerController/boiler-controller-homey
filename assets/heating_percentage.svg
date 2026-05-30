@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Heating percentage icon (flame / slider) -->
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#f95834" stroke-width="4"/>
+  <path d="M50 75 C40 65 38 52 46 42 C46 50 51 53 53 48 C56 58 62 66 50 75Z" fill="#f95834"/>
+</svg>

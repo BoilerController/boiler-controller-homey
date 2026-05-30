@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+      color: #333;
+      padding: 32px 24px;
+      max-width: 480px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    p.hint {
+      font-size: 0.875rem;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #f95834;
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      background: #f95834;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover { background: #d94020; }
+    button:disabled { background: #ccc; cursor: default; }
+
+    .error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: #b91c1c;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title">Add Boiler Controller</h2>
+  <p class="hint" id="hint">
+    Enter the local IP address or hostname of your Boiler Controller
+    (e.g. <code>192.168.1.100</code> or <code>pb-bc-1234.local</code>).
+  </p>
+
+  <label for="address" id="label-address">IP address / hostname</label>
+  <input type="text" id="address" placeholder="192.168.1.100" autocomplete="off" spellcheck="false" />
+
+  <button id="connect" disabled>Connect</button>
+
+  <div class="error" id="error-box"></div>
+
+  <script>
+    function onHomeyReady(Homey) {
+      Homey.ready();
+
+      // Translate labels if locale strings are available
+      document.getElementById('title').textContent        = Homey.__('pair.start.title')        || document.getElementById('title').textContent;
+      document.getElementById('hint').textContent         = Homey.__('pair.start.hint')         || document.getElementById('hint').textContent;
+      document.getElementById('label-address').textContent = Homey.__('pair.start.label_address') || document.getElementById('label-address').textContent;
+      document.getElementById('connect').textContent      = Homey.__('pair.start.button_connect') || 'Connect';
+
+      const addressInput = document.getElementById('address');
+      const connectBtn   = document.getElementById('connect');
+      const errorBox     = document.getElementById('error-box');
+
+      // Enable button once there is input
+      addressInput.addEventListener('input', () => {
+        connectBtn.disabled = addressInput.value.trim() === '';
+        errorBox.style.display = 'none';
+      });
+
+      // Allow submitting with Enter
+      addressInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !connectBtn.disabled) connectBtn.click();
+      });
+
+      connectBtn.addEventListener('click', () => {
+        const address = addressInput.value.trim();
+        if (!address) return;
+
+        connectBtn.disabled = true;
+        connectBtn.textContent = Homey.__('pair.start.button_connecting') || 'Connecting…';
+        errorBox.style.display = 'none';
+
+        Homey.emit('validateAddress', address, (err) => {
+          if (err) {
+            errorBox.textContent    = err.message || (Homey.__('pair.error.cannot_connect') || 'Cannot connect to device');
+            errorBox.style.display  = 'block';
+            connectBtn.disabled     = false;
+            connectBtn.textContent  = Homey.__('pair.start.button_connect') || 'Connect';
+          } else {
+            Homey.nextView();
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>

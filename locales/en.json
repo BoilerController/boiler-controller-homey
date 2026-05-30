@@ -1,0 +1,29 @@
+{
+  "pair": {
+    "start": {
+      "title": "Add Boiler Controller",
+      "hint": "Enter the local IP address or hostname of your Boiler Controller (e.g. 192.168.1.100 or pb-bc-1234.local).",
+      "label_address": "IP address / hostname",
+      "button_connect": "Connect",
+      "button_connecting": "Connecting…"
+    },
+    "error": {
+      "invalid_address": "Please enter a valid IP address or hostname.",
+      "cannot_connect": "Cannot connect to the device. Check the address and make sure the device is online."
+    }
+  },
+  "device": {
+    "unavailable": "Device unreachable"
+  },
+  "capability": {
+    "heating_percentage": {
+      "title": "Heating Percentage"
+    },
+    "control_mode": {
+      "title": "Control Mode",
+      "off": "Off",
+      "on": "On",
+      "manual": "Manual"
+    }
+  }
+}
