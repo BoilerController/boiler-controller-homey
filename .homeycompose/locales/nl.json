@@ -1,0 +1,23 @@
+{
+  "pair": {
+    "start": {
+      "title": "Boiler Controller toevoegen",
+      "hint": "Voer het lokale IP-adres of de hostnaam van je Boiler Controller in (bijv. 192.168.1.100 of pb-bc-1234.local).",
+      "label_address": "IP-adres / hostnaam",
+      "button_connect": "Verbinden",
+      "button_connecting": "Verbinden…"
+    },
+    "error": {
+      "invalid_address": "Voer een geldig IP-adres of hostnaam in.",
+      "cannot_connect": "Kan geen verbinding maken met het apparaat. Controleer het adres en of het apparaat online is."
+    }
+  },
+  "device": {
+    "unavailable": "Apparaat niet bereikbaar"
+  },
+  "flow": {
+    "update_surplus_watts": {
+      "hint": "Gebruik in een flow die wordt geactiveerd door een P1-meter. In auto-modus past de boiler zich automatisch aan op basis van het zonne-overschot."
+    }
+  }
+}

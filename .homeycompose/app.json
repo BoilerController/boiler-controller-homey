@@ -1,0 +1,40 @@
+{
+  "id": "nl.boilercontroller.app",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Boiler Controller",
+    "nl": "Boiler Controller"
+  },
+  "description": {
+    "en": "Integrate the Powerbaas Boiler Controller with Homey. Automatically heat water when solar surplus is available or electricity prices are low.",
+    "nl": "Integreer de Powerbaas Boiler Controller met Homey. Verwarm automatisch water bij zonne-overschot of lage energieprijzen."
+  },
+  "tags": {
+    "en": ["boiler", "heating", "solar", "energy"],
+    "nl": ["boiler", "verwarming", "zonne-energie", "energie"]
+  },
+  "category": [
+    "energy"
+  ],
+  "brandColor": "#017FA8",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Rein Devries",
+    "email": "reindevries86@gmail.com"
+  },
+  "bugs": {
+    "url": "https://github.com/BoilerController/boiler-controller-homey/issues"
+  },
+  "source": "https://github.com/BoilerController/boiler-controller-homey",
+  "homepage": "https://github.com/BoilerController/boiler-controller-homey"
+}

@@ -1,16 +1,16 @@
 {
-  "name": "com.powerbaas.boilercontroller",
+  "name": "nl.boilercontroller.app",
   "version": "1.0.0",
-  "description": "Powerbaas Boiler Controller – Homey App",
-  "main": "app.js",
-  "engines": {
-    "node": ">=22.0.0"
-  },
   "scripts": {
-    "lint": "eslint ."
+    "build": "tsc",
+    "lint": "eslint --ext .js,.ts --ignore-path .gitignore ."
   },
   "devDependencies": {
-    "homey": "^3.7.0",
-    "eslint": "^9.0.0"
+    "@tsconfig/node16": "^16.1.8",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^25.9.1",
+    "eslint": "^7.32.0",
+    "eslint-config-athom": "^3.1.5",
+    "typescript": "^6.0.3"
   }
 }

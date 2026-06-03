@@ -15,15 +15,9 @@
   "device": {
     "unavailable": "Apparaat niet bereikbaar"
   },
-  "capability": {
-    "heating_percentage": {
-      "title": "Verwarmingspercentage"
-    },
-    "control_mode": {
-      "title": "Besturingsmodus",
-      "off": "Uit",
-      "on": "Aan",
-      "manual": "Handmatig"
+  "flow": {
+    "update_surplus_watts": {
+      "hint": "Gebruik in een flow die wordt geactiveerd door een P1-meter. In auto-modus past de boiler zich automatisch aan op basis van het zonne-overschot."
     }
   }
 }

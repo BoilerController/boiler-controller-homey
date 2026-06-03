@@ -1,0 +1,30 @@
+{
+  "id": "set_heating_watts",
+  "title": {
+    "en": "Set heating power",
+    "nl": "Stel verwarmingsvermogen in"
+  },
+  "titleFormatted": {
+    "en": "Set heating power to [[watts]] W",
+    "nl": "Stel verwarmingsvermogen in op [[watts]] W"
+  },
+  "hint": {
+    "en": "Set the boiler heating power in watts. The device converts watts to percentage using the calibration curve.",
+    "nl": "Stel het verwarmingsvermogen in watt in. Het apparaat converteert watt naar percentage via de kalibratiecurve."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=boiler_controller"
+    },
+    {
+      "name": "watts",
+      "type": "number",
+      "title": { "en": "Watts", "nl": "Watt" },
+      "min": 0,
+      "max": 3500,
+      "step": 10
+    }
+  ]
+}

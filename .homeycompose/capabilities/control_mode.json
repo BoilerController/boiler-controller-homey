@@ -1,0 +1,16 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Control Mode",
+    "nl": "Besturingsmodus"
+  },
+  "uiComponent": "picker",
+  "getable": true,
+  "setable": true,
+  "values": [
+    { "id": "off",    "title": { "en": "Off",    "nl": "Uit" } },
+    { "id": "on",     "title": { "en": "On",     "nl": "Aan" } },
+    { "id": "manual", "title": { "en": "Manual", "nl": "Handmatig" } },
+    { "id": "auto",   "title": { "en": "Auto",   "nl": "Automatisch" } }
+  ]
+}

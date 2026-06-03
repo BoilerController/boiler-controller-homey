@@ -1,0 +1,56 @@
+{
+  "id": "set_control_mode",
+  "title": {
+    "en": "Set control mode",
+    "nl": "Stel besturingsmodus in"
+  },
+  "titleFormatted": {
+    "en": "Set control mode to [[mode]]",
+    "nl": "Stel besturingsmodus in op [[mode]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=boiler_controller"
+    },
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus"
+      },
+      "values": [
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan"
+          }
+        },
+        {
+          "id": "manual",
+          "label": {
+            "en": "Manual",
+            "nl": "Handmatig"
+          }
+        },
+        {
+          "id": "auto",
+          "label": {
+            "en": "Auto",
+            "nl": "Automatisch"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,15 +15,9 @@
   "device": {
     "unavailable": "Device unreachable"
   },
-  "capability": {
-    "heating_percentage": {
-      "title": "Heating Percentage"
-    },
-    "control_mode": {
-      "title": "Control Mode",
-      "off": "Off",
-      "on": "On",
-      "manual": "Manual"
+  "flow": {
+    "update_surplus_watts": {
+      "hint": "Use in a flow triggered by a P1 meter. In auto mode the boiler adjusts automatically based on the solar surplus."
     }
   }
 }

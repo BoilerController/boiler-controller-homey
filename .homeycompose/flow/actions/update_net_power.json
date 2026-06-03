@@ -1,0 +1,30 @@
+{
+  "id": "update_net_power",
+  "title": {
+    "en": "Set net grid power (combined meter)",
+    "nl": "Stel netto netvermogen in (gecombineerde meter)"
+  },
+  "titleFormatted": {
+    "en": "Set net grid power to [[watts]] W",
+    "nl": "Stel netto netvermogen in op [[watts]] W"
+  },
+  "hint": {
+    "en": "Use with a combined (net) energy meter: positive = consuming from grid, negative = returning to grid. The boiler will automatically use the surplus in auto mode.",
+    "nl": "Gebruik met een gecombineerde (netto) energiemeter: positief = verbruik van het net, negatief = teruglevering aan het net. De boiler gebruikt het overschot automatisch in auto-modus."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=boiler_controller"
+    },
+    {
+      "name": "watts",
+      "type": "number",
+      "title": { "en": "Net power (W)", "nl": "Netto vermogen (W)" },
+      "min": -3500,
+      "max": 3500,
+      "step": 1
+    }
+  ]
+}

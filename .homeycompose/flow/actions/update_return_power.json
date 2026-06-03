@@ -1,0 +1,30 @@
+{
+  "id": "update_return_power",
+  "title": {
+    "en": "Set solar return power (return-only meter)",
+    "nl": "Stel teruglevering in (terugleveringsmeter)"
+  },
+  "titleFormatted": {
+    "en": "Set solar return power to [[watts]] W",
+    "nl": "Stel teruglevering in op [[watts]] W"
+  },
+  "hint": {
+    "en": "Use with a return-only energy meter that is always positive (e.g. solar return). The boiler will automatically use this as the available surplus in auto mode.",
+    "nl": "Gebruik met een terugleveringsmeter die altijd positief is (bijv. zonne-energie teruglevering). De boiler gebruikt dit automatisch als beschikbaar overschot in auto-modus."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=boiler_controller"
+    },
+    {
+      "name": "watts",
+      "type": "number",
+      "title": { "en": "Return power (W)", "nl": "Teruglevering (W)" },
+      "min": 0,
+      "max": 3500,
+      "step": 1
+    }
+  ]
+}

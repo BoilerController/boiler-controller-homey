@@ -1,0 +1,107 @@
+{
+  "name": {
+    "en": "Boiler Controller",
+    "nl": "Boiler Controller"
+  },
+  "class": "other",
+  "capabilities": [
+    "measure_power",
+    "measure_temperature",
+    "meter_power",
+    "heating_watts",
+    "control_mode",
+    "button.reboot",
+    "button.calibrate",
+    "button.calibrate_stop"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": { "en": "Power", "nl": "Vermogen" },
+      "uiIndicator": true
+    },
+    "heating_watts": {
+      "title": { "en": "Heating Power", "nl": "Verwarmingsvermogen" }
+    },
+    "button.reboot": {
+      "maintenanceAction": true,
+      "title": { "en": "Reboot device",     "nl": "Apparaat herstarten" },
+      "desc":  { "en": "Trigger a soft reboot of the Boiler Controller.", "nl": "Start een zachte herstart van de Boiler Controller." }
+    },
+    "button.calibrate": {
+      "maintenanceAction": true,
+      "title": { "en": "Start calibration", "nl": "Kalibratie starten" },
+      "desc":  { "en": "Start an automated power-calibration run.", "nl": "Start een automatische vermogenskalibratie." }
+    },
+    "button.calibrate_stop": {
+      "maintenanceAction": true,
+      "title": { "en": "Stop calibration",  "nl": "Kalibratie stoppen" },
+      "desc":  { "en": "Abort the running calibration.", "nl": "Breek de lopende kalibratie af." }
+    }
+  },
+  "platforms": ["local"],
+  "connectivity": ["lan"],
+  "images": {
+    "small":  "/drivers/boiler_controller/assets/images/small.png",
+    "large":  "/drivers/boiler_controller/assets/images/large.png",
+    "xlarge": "/drivers/boiler_controller/assets/images/xlarge.png"
+  },
+  "discovery": "boiler_controller",
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": { "next": "add_devices" }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "id": "address",
+      "type": "text",
+      "label": {
+        "en": "IP Address or Hostname",
+        "nl": "IP-adres of hostnaam"
+      },
+      "hint": {
+        "en": "The local IP address or hostname of the Boiler Controller (e.g. 192.168.1.100 or pb-bc-1234.local).",
+        "nl": "Het lokale IP-adres of de hostnaam van de Boiler Controller (bijv. 192.168.1.100 of pb-bc-1234.local)."
+      },
+      "value": ""
+    },
+    {
+      "id": "poll_interval",
+      "type": "number",
+      "label": {
+        "en": "Poll interval (seconds)",
+        "nl": "Pollinginterval (seconden)"
+      },
+      "hint": {
+        "en": "How often to fetch the device status.",
+        "nl": "Hoe vaak de apparaatstatus wordt opgehaald."
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "units": "s"
+    },
+    {
+      "id": "auto_interval",
+      "type": "number",
+      "label": {
+        "en": "Auto mode: minimum interval between updates (seconds)",
+        "nl": "Auto-modus: minimale tijd tussen updates (seconden)"
+      },
+      "hint": {
+        "en": "How often the boiler power may be adjusted in auto mode. Prevents rapid switching when the power sensor fluctuates.",
+        "nl": "Hoe vaak het vermogen in auto-modus mag worden aangepast. Voorkomt snel schakelen bij fluctuerende energiemeting."
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "units": "s"
+    }
+  ]
+}

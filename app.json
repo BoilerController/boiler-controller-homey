@@ -1,22 +1,38 @@
 {
-  "id": "com.powerbaas.boilercontroller",
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "nl.boilercontroller.app",
   "version": "1.0.0",
-  "compatibility": ">=12.0.1",
+  "compatibility": ">=12.4.0",
   "sdk": 3,
-  "platforms": ["local"],
+  "platforms": [
+    "local"
+  ],
   "name": {
     "en": "Boiler Controller",
     "nl": "Boiler Controller"
   },
   "description": {
-    "en": "Integrate the Powerbaas Boiler Controller with Homey",
-    "nl": "Integreer de Powerbaas Boiler Controller met Homey"
+    "en": "Integrate the Powerbaas Boiler Controller with Homey. Automatically heat water when solar surplus is available or electricity prices are low.",
+    "nl": "Integreer de Powerbaas Boiler Controller met Homey. Verwarm automatisch water bij zonne-overschot of lage energieprijzen."
   },
   "tags": {
-    "en": ["boiler", "heating", "solar", "energy"],
-    "nl": ["boiler", "verwarming", "zonne-energie", "energie"]
+    "en": [
+      "boiler",
+      "heating",
+      "solar",
+      "energy"
+    ],
+    "nl": [
+      "boiler",
+      "verwarming",
+      "zonne-energie",
+      "energie"
+    ]
   },
-  "category": ["energy"],
+  "category": [
+    "energy"
+  ],
+  "brandColor": "#017FA8",
   "permissions": [],
   "images": {
     "small": "/assets/images/small.png",
@@ -24,48 +40,175 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Powerbaas"
+    "name": "Rein Devries",
+    "email": "reindevries86@gmail.com"
   },
   "bugs": {
     "url": "https://github.com/BoilerController/boiler-controller-homey/issues"
   },
   "source": "https://github.com/BoilerController/boiler-controller-homey",
   "homepage": "https://github.com/BoilerController/boiler-controller-homey",
-  "capabilities": {
-    "heating_percentage": {
-      "type": "number",
-      "title": {
-        "en": "Heating Percentage",
-        "nl": "Verwarmingspercentage"
+  "flow": {
+    "actions": [
+      {
+        "id": "set_control_mode",
+        "title": {
+          "en": "Set control mode",
+          "nl": "Stel besturingsmodus in"
+        },
+        "titleFormatted": {
+          "en": "Set control mode to [[mode]]",
+          "nl": "Stel besturingsmodus in op [[mode]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=boiler_controller"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "nl": "Aan"
+                }
+              },
+              {
+                "id": "manual",
+                "label": {
+                  "en": "Manual",
+                  "nl": "Handmatig"
+                }
+              },
+              {
+                "id": "auto",
+                "label": {
+                  "en": "Auto",
+                  "nl": "Automatisch"
+                }
+              }
+            ]
+          }
+        ]
       },
-      "uiComponent": "slider",
-      "getable": true,
-      "setable": true,
-      "units": "%",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "icon": "/assets/heating_percentage.svg"
-    },
-    "control_mode": {
-      "type": "enum",
-      "title": {
-        "en": "Control Mode",
-        "nl": "Besturingsmodus"
+      {
+        "id": "set_heating_watts",
+        "title": {
+          "en": "Set heating power",
+          "nl": "Stel verwarmingsvermogen in"
+        },
+        "titleFormatted": {
+          "en": "Set heating power to [[watts]] W",
+          "nl": "Stel verwarmingsvermogen in op [[watts]] W"
+        },
+        "hint": {
+          "en": "Set the boiler heating power in watts. The device converts watts to percentage using the calibration curve.",
+          "nl": "Stel het verwarmingsvermogen in watt in. Het apparaat converteert watt naar percentage via de kalibratiecurve."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=boiler_controller"
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Watts",
+              "nl": "Watt"
+            },
+            "min": 0,
+            "max": 3500,
+            "step": 10
+          }
+        ]
       },
-      "uiComponent": "picker",
-      "getable": true,
-      "setable": true,
-      "values": [
-        { "id": "off",    "title": { "en": "Off",    "nl": "Uit" } },
-        { "id": "on",     "title": { "en": "On",     "nl": "Aan" } },
-        { "id": "manual", "title": { "en": "Manual", "nl": "Handmatig" } }
-      ]
-    }
+      {
+        "id": "update_net_power",
+        "title": {
+          "en": "Set net grid power (combined meter)",
+          "nl": "Stel netto netvermogen in (gecombineerde meter)"
+        },
+        "titleFormatted": {
+          "en": "Set net grid power to [[watts]] W",
+          "nl": "Stel netto netvermogen in op [[watts]] W"
+        },
+        "hint": {
+          "en": "Use with a combined (net) energy meter: positive = consuming from grid, negative = returning to grid. The boiler will automatically use the surplus in auto mode.",
+          "nl": "Gebruik met een gecombineerde (netto) energiemeter: positief = verbruik van het net, negatief = teruglevering aan het net. De boiler gebruikt het overschot automatisch in auto-modus."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=boiler_controller"
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Net power (W)",
+              "nl": "Netto vermogen (W)"
+            },
+            "min": -3500,
+            "max": 3500,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "update_return_power",
+        "title": {
+          "en": "Set solar return power (return-only meter)",
+          "nl": "Stel teruglevering in (terugleveringsmeter)"
+        },
+        "titleFormatted": {
+          "en": "Set solar return power to [[watts]] W",
+          "nl": "Stel teruglevering in op [[watts]] W"
+        },
+        "hint": {
+          "en": "Use with a return-only energy meter that is always positive (e.g. solar return). The boiler will automatically use this as the available surplus in auto mode.",
+          "nl": "Gebruik met een terugleveringsmeter die altijd positief is (bijv. zonne-energie teruglevering). De boiler gebruikt dit automatisch als beschikbaar overschot in auto-modus."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=boiler_controller"
+          },
+          {
+            "name": "watts",
+            "type": "number",
+            "title": {
+              "en": "Return power (W)",
+              "nl": "Teruglevering (W)"
+            },
+            "min": 0,
+            "max": 3500,
+            "step": 1
+          }
+        ]
+      }
+    ]
   },
   "drivers": [
     {
-      "id": "boiler_controller",
       "name": {
         "en": "Boiler Controller",
         "nl": "Boiler Controller"
@@ -75,7 +218,7 @@
         "measure_power",
         "measure_temperature",
         "meter_power",
-        "heating_percentage",
+        "heating_watts",
         "control_mode",
         "button.reboot",
         "button.calibrate",
@@ -83,43 +226,71 @@
       ],
       "capabilitiesOptions": {
         "measure_power": {
-          "title": { "en": "Power", "nl": "Vermogen" }
+          "title": {
+            "en": "Power",
+            "nl": "Vermogen"
+          },
+          "uiIndicator": true
         },
-        "heating_percentage": {
-          "title": { "en": "Heating", "nl": "Verwarming" }
+        "heating_watts": {
+          "title": {
+            "en": "Heating Power",
+            "nl": "Verwarmingsvermogen"
+          }
         },
         "button.reboot": {
           "maintenanceAction": true,
-          "title": { "en": "Reboot device", "nl": "Apparaat herstarten" },
-          "desc":  { "en": "Trigger a soft reboot of the Boiler Controller.", "nl": "Start een zachte herstart van de Boiler Controller." }
+          "title": {
+            "en": "Reboot device",
+            "nl": "Apparaat herstarten"
+          },
+          "desc": {
+            "en": "Trigger a soft reboot of the Boiler Controller.",
+            "nl": "Start een zachte herstart van de Boiler Controller."
+          }
         },
         "button.calibrate": {
           "maintenanceAction": true,
-          "title": { "en": "Start calibration", "nl": "Kalibratie starten" },
-          "desc":  { "en": "Start an automated power-calibration run.", "nl": "Start een automatische vermogenskalibratie." }
+          "title": {
+            "en": "Start calibration",
+            "nl": "Kalibratie starten"
+          },
+          "desc": {
+            "en": "Start an automated power-calibration run.",
+            "nl": "Start een automatische vermogenskalibratie."
+          }
         },
         "button.calibrate_stop": {
           "maintenanceAction": true,
-          "title": { "en": "Stop calibration", "nl": "Kalibratie stoppen" },
-          "desc":  { "en": "Abort the running calibration.", "nl": "Breek de lopende kalibratie af." }
+          "title": {
+            "en": "Stop calibration",
+            "nl": "Kalibratie stoppen"
+          },
+          "desc": {
+            "en": "Abort the running calibration.",
+            "nl": "Breek de lopende kalibratie af."
+          }
         }
       },
-      "platforms": ["local"],
-      "connectivity": ["lan"],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
       "images": {
-        "small":  "/drivers/boiler_controller/assets/images/small.png",
-        "large":  "/drivers/boiler_controller/assets/images/large.png",
+        "small": "/drivers/boiler_controller/assets/images/small.png",
+        "large": "/drivers/boiler_controller/assets/images/large.png",
         "xlarge": "/drivers/boiler_controller/assets/images/xlarge.png"
       },
+      "discovery": "boiler_controller",
       "pair": [
-        {
-          "id": "start",
-          "navigation": { "next": "list_devices" }
-        },
         {
           "id": "list_devices",
           "template": "list_devices",
-          "navigation": { "next": "add_devices" }
+          "navigation": {
+            "next": "add_devices"
+          }
         },
         {
           "id": "add_devices",
@@ -136,7 +307,7 @@
           },
           "hint": {
             "en": "The local IP address or hostname of the Boiler Controller (e.g. 192.168.1.100 or pb-bc-1234.local).",
-            "nl": "Het lokale IP-adres of de hostnaam van de Boiler Controller."
+            "nl": "Het lokale IP-adres of de hostnaam van de Boiler Controller (bijv. 192.168.1.100 of pb-bc-1234.local)."
           },
           "value": ""
         },
@@ -155,38 +326,103 @@
           "min": 5,
           "max": 300,
           "units": "s"
+        },
+        {
+          "id": "auto_interval",
+          "type": "number",
+          "label": {
+            "en": "Auto mode: minimum interval between updates (seconds)",
+            "nl": "Auto-modus: minimale tijd tussen updates (seconden)"
+          },
+          "hint": {
+            "en": "How often the boiler power may be adjusted in auto mode. Prevents rapid switching when the power sensor fluctuates.",
+            "nl": "Hoe vaak het vermogen in auto-modus mag worden aangepast. Voorkomt snel schakelen bij fluctuerende energiemeting."
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "units": "s"
         }
-      ]
+      ],
+      "id": "boiler_controller"
     }
   ],
-  "flow": {
-    "actions": [
-      {
-        "id": "set_heating_watts",
-        "title": {
-          "en": "Set heating power",
-          "nl": "Stel verwarmingsvermogen in"
+  "capabilities": {
+    "control_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Control Mode",
+        "nl": "Besturingsmodus"
+      },
+      "uiComponent": "picker",
+      "getable": true,
+      "setable": true,
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "nl": "Uit"
+          }
         },
-        "hint": {
-          "en": "Set the boiler heating power in watts. The device converts watts to percentage using the calibration curve.",
-          "nl": "Stel het verwarmingsvermogen in watt in."
+        {
+          "id": "on",
+          "title": {
+            "en": "On",
+            "nl": "Aan"
+          }
         },
-        "args": [
+        {
+          "id": "manual",
+          "title": {
+            "en": "Manual",
+            "nl": "Handmatig"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Automatisch"
+          }
+        }
+      ]
+    },
+    "heating_watts": {
+      "type": "number",
+      "title": {
+        "en": "Heating Power",
+        "nl": "Verwarmingsvermogen"
+      },
+      "uiComponent": "slider",
+      "getable": true,
+      "setable": true,
+      "units": "W",
+      "min": 0,
+      "max": 3500,
+      "step": 5,
+      "icon": "/assets/heating_percentage.svg"
+    }
+  },
+  "discovery": {
+    "boiler_controller": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{name}}",
+      "conditions": [
+        [
           {
-            "name": "device",
-            "type": "device",
-            "filter": "driver_id=boiler_controller"
-          },
-          {
-            "name": "watts",
-            "type": "number",
-            "title": { "en": "Watts", "nl": "Watt" },
-            "min": 0,
-            "max": 3500,
-            "step": 10
+            "field": "name",
+            "match": {
+              "type": "regex",
+              "value": "^pb-bc-"
+            }
           }
         ]
-      }
-    ]
+      ]
+    }
   }
 }
