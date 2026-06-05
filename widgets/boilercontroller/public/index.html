@@ -1,0 +1,246 @@
+<html>
+  <head>
+    <style>
+      body.homey-widget {
+        display: flex;
+        flex-direction: column;
+        padding: var(--homey-su-3);
+        box-sizing: border-box;
+        height: 100%;
+        gap: var(--homey-su-2);
+      }
+
+      #content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        gap: var(--homey-su-2);
+      }
+
+      .device-name {
+        opacity: 0.5;
+        flex-shrink: 0;
+      }
+
+      #chart-container {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+      }
+
+      #chart-container svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+
+      .no-data-label {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.4;
+        font-size: 0.7rem;
+      }
+
+      .bottom-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .temperature {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--homey-color-text);
+        line-height: 1;
+      }
+
+      .temperature-unit {
+        font-size: 0.85rem;
+        font-weight: 400;
+        opacity: 0.6;
+      }
+
+      .right-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+      }
+
+      .mode-badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .mode-off    { background: rgba(128,128,128,0.15); color: var(--homey-color-text-subtle); }
+      .mode-on     { background: rgba(255,90,50,0.15);   color: #ff5a32; }
+      .mode-manual { background: rgba(0,130,255,0.15);   color: #0082ff; }
+      .mode-auto   { background: rgba(0,180,100,0.15);   color: #00b464; }
+
+      #no-device {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+
+  <body class="homey-widget">
+    <div id="no-device" class="homey-text-small" style="display: none;"></div>
+
+    <div id="content" style="display: none;">
+      <span id="device-name" class="homey-text-small device-name"></span>
+
+      <div id="chart-container">
+        <svg id="chart" viewBox="0 0 100 40" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0082ff" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#0082ff" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span id="no-data" class="no-data-label homey-text-small" style="display:none;">
+          Waiting for data…
+        </span>
+      </div>
+
+      <div class="bottom-row">
+        <div>
+          <span class="temperature" id="temperature">--</span>
+          <span class="temperature-unit">°C</span>
+        </div>
+        <div class="right-info">
+          <span id="mode-badge" class="mode-badge mode-off">--</span>
+          <span id="power" class="homey-text-small" style="opacity:0.6;">-- W</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      const MODE_LABELS = { off: 'Off', on: 'On', manual: 'Manual', auto: 'Auto' };
+      const MAX_HISTORY = 30;
+
+      var chartData = [];
+
+      function drawChart(history) {
+        var svg = document.getElementById('chart');
+        var noData = document.getElementById('no-data');
+
+        // Remove old paths (keep defs)
+        Array.from(svg.querySelectorAll('path, polyline')).forEach(function (el) {
+          el.parentNode.removeChild(el);
+        });
+
+        if (!history || history.length < 2) {
+          noData.style.display = 'flex';
+          return;
+        }
+        noData.style.display = 'none';
+
+        var W = 100;
+        var H = 40;
+        var maxVal = Math.max(100, Math.max.apply(null, history));
+
+        var pts = history.map(function (v, i) {
+          var x = history.length === 1 ? W : (i / (history.length - 1)) * W;
+          var y = H - (v / maxVal) * H * 0.85;
+          return [x, y];
+        });
+
+        var lineD = 'M ' + pts[0][0] + ' ' + pts[0][1] +
+          pts.slice(1).map(function (p) { return ' L ' + p[0] + ' ' + p[1]; }).join('');
+
+        var areaD = lineD +
+          ' L ' + pts[pts.length - 1][0] + ' ' + H +
+          ' L ' + pts[0][0] + ' ' + H + ' Z';
+
+        var area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        area.setAttribute('d', areaD);
+        area.setAttribute('fill', 'url(#area-fill)');
+
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        line.setAttribute('d', lineD);
+        line.setAttribute('fill', 'none');
+        line.setAttribute('stroke', '#0082ff');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('stroke-linejoin', 'round');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('vector-effect', 'non-scaling-stroke');
+
+        svg.appendChild(area);
+        svg.appendChild(line);
+      }
+
+      function updateUI(data) {
+        document.getElementById('temperature').textContent =
+          data.temperature != null ? Math.round(data.temperature) : '--';
+
+        var power = data.power != null ? Math.round(data.power) : null;
+        document.getElementById('power').textContent =
+          power != null ? power + ' W' : '-- W';
+
+        var badge = document.getElementById('mode-badge');
+        var mode = data.controlMode || '';
+        badge.textContent = MODE_LABELS[mode] || '--';
+        badge.className = 'mode-badge mode-' + (mode || 'off');
+
+        // Append new point to local chart data
+        if (power != null) {
+          chartData.push(power);
+          if (chartData.length > MAX_HISTORY) chartData.shift();
+        }
+
+        drawChart(chartData);
+      }
+
+      function onHomeyReady(Homey) {
+        var settings = Homey.getSettings();
+        var device = settings.deviceId;
+
+        if (!device || !device.id) {
+          var el = document.getElementById('no-device');
+          el.textContent = Homey.__({ en: 'Select a device in the widget settings.', nl: 'Selecteer een apparaat in de widget-instellingen.' });
+          el.style.display = 'flex';
+          Homey.ready();
+          return;
+        }
+
+        document.getElementById('device-name').textContent = device.name || '';
+        document.getElementById('content').style.display = 'flex';
+        document.getElementById('content').style.flexDirection = 'column';
+        document.getElementById('content').style.height = '100%';
+
+        Homey.api('GET', '/status?deviceId=' + encodeURIComponent(device.id))
+          .then(function (data) {
+            // Seed chart with history from the backend
+            if (data.powerHistory && data.powerHistory.length) {
+              chartData = data.powerHistory.slice(-MAX_HISTORY);
+            }
+            updateUI(data);
+            Homey.ready();
+          })
+          .catch(function (err) {
+            console.error('Failed to load status:', err);
+            Homey.ready();
+          });
+
+        Homey.on('widget_status', function (data) {
+          if (data.deviceId === device.id) updateUI(data);
+        });
+      }
+    </script>
+  </body>
+</html>

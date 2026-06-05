@@ -13,6 +13,8 @@ module.exports = class BoilerControllerDevice extends Homey.Device {
   private _surplusWatts: number = 0;
   private _lastAutoApply: number = 0;
   private _lastAvailableWatts: number | null = null;
+  private _powerHistory: number[] = [];
+  private static readonly _maxHistoryLength = 30;
 
   async onInit() {
     this.log('BoilerControllerDevice initialised:', this.getName());
@@ -225,6 +227,10 @@ module.exports = class BoilerControllerDevice extends Homey.Device {
   async _updateFromStatus(status: BCStatus) {
     if (typeof status.power === 'number') {
       await this.setCapabilityValue('measure_power', status.power).catch(this.error.bind(this));
+      this._powerHistory.push(status.power);
+      if (this._powerHistory.length > BoilerControllerDevice._maxHistoryLength) {
+        this._powerHistory.shift();
+      }
     }
     if (typeof status.temperature === 'number') {
       await this.setCapabilityValue('measure_temperature', status.temperature).catch(this.error.bind(this));
@@ -244,9 +250,21 @@ module.exports = class BoilerControllerDevice extends Homey.Device {
         }
       }
     }
+
+    this.homey.api.realtime('widget_status', {
+      deviceId: this.getData().id,
+      temperature: this.getCapabilityValue('measure_temperature'),
+      power: this.getCapabilityValue('measure_power'),
+      heatingWatts: this.getCapabilityValue('heating_watts'),
+      controlMode: this.getCapabilityValue('control_mode'),
+    });
   }
 
   // ── Helpers ──────────────────────────────────────────────────────────────────
+
+  getPowerHistory(): number[] {
+    return [...this._powerHistory];
+  }
 
   async _updateAddress(address: string) {
     this._client = new BCClient({ address });

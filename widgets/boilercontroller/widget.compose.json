@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Boiler Controller",
+    "nl": "Boiler Controller"
+  },
+  "height": 188,
+  "settings": [
+    {
+      "id": "deviceId",
+      "type": "autocomplete",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    }
+  }
+}
